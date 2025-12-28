@@ -1,0 +1,223 @@
+/* Variables for easy color changes */
+:root {
+    --primary-color: #004B6D; /* Deep Teal/Blue */
+    --secondary-color: #D4AF37; /* Gold/Sand */
+    --text-color: #333;
+    --light-bg: #f5f5f5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Optional: Set a global default font */
+    /* font-family: 'Poppins', sans-serif; */
+}
+
+body {
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* 1. Header Styling */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky; /* Makes the header stick to the top */
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 10px 15px;
+    display: block;
+    transition: color 0.3s;
+}
+
+.main-nav ul li a:hover {
+    color: var(--secondary-color);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.btn {
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.search-btn {
+    background: transparent;
+    color: var(--text-color);
+    margin-right: 10px;
+}
+
+.lang-selector {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* 2. Hero Section Styling */
+.hero-section {
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('placeholder-hero-bg.jpg') center/cover no-repeat; /* Replace with a high-res Dubai image */
+    color: white;
+    /* Overlay for better text readability */
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-content {
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.cta-bar {
+    display: flex;
+    margin-top: 30px;
+    background-color: white;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.cta-bar input {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    font-size: 1em;
+    outline: none;
+}
+
+.primary-btn {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 12px 25px;
+    transition: background-color 0.3s;
+}
+
+.primary-btn:hover {
+    background-color: #c9a435;
+}
+
+/* 3. Content Grid Styling */
+.content-grid-section {
+    padding: 50px 5%;
+    text-align: center;
+    background-color: var(--light-bg);
+}
+
+.content-grid-section h2 {
+    font-size: 2.2em;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 15px 0 5px;
+    color: var(--primary-color);
+}
+
+.card p {
+    padding: 0 15px 15px;
+    font-size: 0.95em;
+}
+
+/* 4. Footer Styling */
+.main-footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 30px 5%;
+    text-align: center;
+}
+
+/* Basic Responsiveness */
+@media (max-width: 768px) {
+    .main-nav {
+        display: none; /* Hide main navigation on small screens, you'd use a hamburger menu in production */
+    }
+    
+    .main-header {
+        justify-content: space-around;
+    }
+
+    .hero-content h1 {
+        font-size: 2em;
+    }
+
+    .cta-bar {
+        flex-direction: column;
+    }
+
+    .cta-bar input, .primary-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
